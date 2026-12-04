@@ -4,10 +4,38 @@
 package neetcode.p0003
 
 import practice.*
+import kotlin.math.max
 
 class Solution {
     fun lengthOfLongestSubstring(s: String): Int {
-        TODO("Implement lengthOfLongestSubstring")
+        var max = 0
+        val occ: MutableSet<Char> = mutableSetOf()
+        var left = 0
+        var right = 0
+
+        while (right < s.length) {
+            val letter = s[right]
+
+            // Exists in window already - Shift left & pop
+            if (occ.contains(letter)) {
+                // Continue to pop until no more duplicates
+                while (occ.contains(letter)) {
+                    val removed = s[left]
+                    occ.remove(removed)
+                    left++
+                }
+                occ.add(letter)
+                right++
+
+
+            } else {
+                max = max(right - left + 1, max)
+                right++
+                occ.add(letter)
+            }
+        }
+        return max
+
     }
 }
 
