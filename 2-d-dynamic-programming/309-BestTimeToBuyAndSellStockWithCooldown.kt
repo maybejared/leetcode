@@ -4,10 +4,34 @@
 package neetcode.p0309
 
 import practice.*
+import kotlin.math.max
 
 class Solution {
     fun maxProfit(prices: IntArray): Int {
-        TODO("Implement maxProfit")
+        // 2 states (held stock or not) per day
+        val memo = Array<IntArray>(prices.size) { IntArray(2) { -1 } }
+
+        fun aux(day: Int, holding: Boolean): Int {
+            // We are at the last day, should either hold or sell
+            if (day >= prices.size) return 0
+            val status = if (holding) 1 else 0
+            val state = memo[day][status]
+            if (state != -1) return state
+
+            if (holding) {
+                // If we are holding, find the maximum of holding for another day, or selling & skipping 2 days
+
+                memo[day][status] = max(aux(day + 1, true), prices[day] + aux(day + 2, false))
+            } else {
+                // If we are not holding, find the max where we either buy (curr - price) or we skip
+                memo[day][status] = max(-prices[day] + aux(day + 1, true), aux(day + 1, false))
+            }
+
+            return memo[day][status]
+
+        }
+
+        return aux(0, false)
     }
 }
 
