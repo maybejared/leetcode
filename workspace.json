@@ -9,9 +9,9 @@
       ],
       "contentRoots": [
         {
-          "path": ".",
-          "excludedPatterns": [".git", ".zed", "__pycache__"],
-          "sourceRoots": [{ "path": ".", "type": "java-source" }]
+          "path": "/Users/jared/repos/leetcode",
+          "excludedPatterns": [".git", "__pycache__"],
+          "sourceRoots": [{ "path": "/Users/jared/repos/leetcode", "type": "java-source" }]
         }
       ]
     }
