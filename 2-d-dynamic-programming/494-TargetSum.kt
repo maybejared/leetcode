@@ -7,7 +7,18 @@ import practice.*
 
 class Solution {
     fun findTargetSumWays(nums: IntArray, target: Int): Int {
-        TODO("Implement findTargetSumWays")
+        val sum = nums.sum()
+
+        val memo = Array(nums.size) { IntArray(2 * sum + 1) { -1 } }
+
+        fun aux(i: Int, curr: Int): Int {
+            if (i == nums.size) return if (curr == target) 1 else 0
+            if (memo[i][curr + sum] != -1) return memo[i][curr + sum]
+            memo[i][curr + sum] = aux(i + 1, curr + nums[i]) + aux(i + 1, curr - nums[i])
+            return memo[i][curr + sum]
+        }
+
+        return aux(0, 0)
     }
 }
 
