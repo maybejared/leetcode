@@ -3,12 +3,23 @@
 // Implement the class below. Tests and helpers are not part of your submission.
 package neetcode.p0518
 
+import com.sun.org.apache.xpath.internal.operations.Bool
 import practice.*
 
 class Solution {
     fun change(amount: Int, coins: IntArray): Int {
-        TODO("Implement change")
+
+        val memo = IntArray(amount + 1).also { it[0] = 1 }
+
+        for (c in coins) {
+            for (i in c until amount + 1) {
+                memo[i] += memo[i - c]
+            }
+        }
+
+        return memo[amount]
     }
+
 }
 
 fun main() {
