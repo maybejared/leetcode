@@ -7,7 +7,23 @@ import practice.*
 
 class Solution {
     fun climbStairs(n: Int): Int {
-        TODO("Implement climbStairs")
+        val memo: IntArray = IntArray(n + 1).also {
+            it.fill(0)
+
+        }
+
+        if (n <= 2) return n
+
+        memo.run {
+            this[1] = 1
+            this[2] = 2
+        }
+
+        for (i in 3 until n + 1) {
+            memo[i] = memo[i - 1] + memo[i - 2]
+        }
+
+        return memo[n]
     }
 }
 
