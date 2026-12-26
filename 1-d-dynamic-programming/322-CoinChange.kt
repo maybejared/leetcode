@@ -4,10 +4,29 @@
 package neetcode.p0322
 
 import practice.*
+import kotlin.math.min
 
 class Solution {
     fun coinChange(coins: IntArray, amount: Int): Int {
-        TODO("Implement coinChange")
+        if (amount == 0) return 0
+        val memo = IntArray(amount + 1).also {
+            it.fill(0)
+        }
+        for (i in 1 until amount + 1) {
+            // Build potential indexes that can create amount
+            var min: Int = Int.MAX_VALUE
+
+            // Find minimum amount of coins
+            coins.forEach {
+                // Check if sum can be made
+                if (i - it < 0 || memo[i - it] == -1) return@forEach
+                min = min(min, memo[i - it] + 1)
+            }
+
+            if (min == Int.MAX_VALUE) memo[i] = -1 else memo[i] = min
+        }
+
+        return memo.last()
     }
 }
 
