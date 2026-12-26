@@ -7,7 +7,20 @@ import practice.*
 
 class Solution {
     fun uniquePaths(m: Int, n: Int): Int {
-        TODO("Implement uniquePaths")
+        val memo: Array<IntArray> = Array<IntArray>(m) { IntArray(n) { 0 } }.also {
+            it[0][0] = 1
+        }
+
+        for (i in 0 until m) {
+            for (j in 0 until n) {
+                // There is a previous spot on top
+                if (j > 0) memo[i][j] += memo[i][j - 1]
+                // There is a previous spot to the left
+                if (i > 0) memo[i][j] += memo[i - 1][j]
+            }
+        }
+
+        return memo[m - 1][n - 1]
     }
 }
 
