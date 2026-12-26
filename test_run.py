@@ -37,3 +37,11 @@ with tempfile.TemporaryDirectory(prefix="practice runner ") as directory:
     assert subprocess.run([str(runner)], capture_output=True).returncode != 0
     assert subprocess.run([str(runner), str(root / "missing.py")], capture_output=True).returncode != 0
     print("PASS failure exits: assertions, compilation, unsupported/missing files, usage")
+
+    rust = root / "123-Rust Exercise.rs"
+    rust.write_text("#[test] fn passes() {}\n#[test] fn unfinished() { todo!() }")
+    passed = subprocess.run([str(runner), str(rust), "passes"], capture_output=True, text=True)
+    assert passed.returncode == 0 and "1 passed" in passed.stdout, passed.stderr
+    failed = subprocess.run([str(runner), str(rust)], capture_output=True, text=True)
+    assert failed.returncode != 0 and "1 failed" in failed.stdout, failed.stdout
+    print("PASS Rust exercise discovery, filtering, and failure exits")

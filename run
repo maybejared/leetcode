@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 1 || ! -f "$1" ]]; then
-    echo 'Usage: ./run path/to/question.{kt,kts,java,py,cpp,cc,cxx,cp} [program arguments...]' >&2
+    echo 'Usage: ./run path/to/question.{kt,kts,java,py,cpp,cc,cxx,cp,rs} [program arguments...]' >&2
     exit 1
 fi
 
@@ -33,6 +33,10 @@ case "$source_file" in
     *.kts) kotlinc -script "$source_file" -- "$@" ;;
     *.java) "$JAVA_HOME/bin/java" -ea --source 21 "$source_file" "$@" ;;
     *.py) python3 "$source_file" "$@" ;;
+    *.rs)
+        rustc --edition=2021 --test --crate-name exercise "$source_file" -o "$output_dir/solution"
+        "$output_dir/solution" "$@"
+        ;;
     *.cpp|*.cc|*.cxx|*.cp)
         clang++ -x c++ -std=c++20 -Wall -Wextra -g "$source_file" -o "$output_dir/solution"
         "$output_dir/solution" "$@"
