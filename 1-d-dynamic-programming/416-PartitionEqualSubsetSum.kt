@@ -7,7 +7,30 @@ import practice.*
 
 class Solution {
     fun canPartition(nums: IntArray): Boolean {
-        TODO("Implement canPartition")
+        // Not divisible by 2. No half half exists
+        if (nums.sum().mod(2) != 0) return false
+        val target = nums.sum() / 2
+
+        // 2D Memoisation with visited
+        val memo: Array<Array<Boolean?>> = Array(nums.size) { arrayOfNulls<Boolean>(target + 1) }
+
+        fun aux(target: Int, index: Int): Boolean {
+            if (target == 0) return true
+            if (target < 0 || nums.size == index) return false
+
+            memo[index][target]?.let { return it }
+
+            val result = aux(target - nums[index], index + 1) ||
+                    aux(target, index + 1)
+
+            memo[index][target] = result
+            return result
+        }
+
+        memo[target] = aux(target, 0).run {
+            return this
+        }
+
     }
 }
 
