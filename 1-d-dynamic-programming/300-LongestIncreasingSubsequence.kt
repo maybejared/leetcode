@@ -4,10 +4,27 @@
 package neetcode.p0300
 
 import practice.*
+import kotlin.math.max
 
 class Solution {
+    // Using Dyanmic Programming
     fun lengthOfLIS(nums: IntArray): Int {
-        TODO("Implement lengthOfLIS")
+        val memo: IntArray = IntArray(nums.size).also {
+            it.fill(1)
+        }
+
+        var curr: Int = 1
+
+        for (i in 1 until nums.size) {
+            for (j in i - 1 downTo 0) {
+                if (nums[i] > nums[j]) {
+                    memo[i] = max(memo[j] + 1, memo[i])
+                    curr = max(curr, memo[i])
+                }
+            }
+        }
+
+        return curr
     }
 }
 
