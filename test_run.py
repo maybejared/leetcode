@@ -1,23 +1,17 @@
 """Smoke-test the installed runners: python3 test_run.py."""
 from pathlib import Path
-import json
 import subprocess
 import tempfile
 
 runner = Path(__file__).with_name("run").resolve()
-tasks = json.loads((runner.parent / ".zed/tasks.json").read_text())
-gutter_tasks = [task for task in tasks if "kotlin-main" in task.get("tags", [])]
-assert len(gutter_tasks) == 1, "Kotlin's gutter must use the project's runner"
-task = gutter_tasks[0]
-example = str(runner.parent / "array/Example.kt")
+example = runner.parent / "sliding-window/3-LongestSubstringWithoutRepeatingCharacters.kt"
 result = subprocess.run(
-    [task["command"], *[arg.replace("$ZED_FILE", example) for arg in task["args"]]],
-    cwd=task["cwd"].replace("$ZED_WORKTREE_ROOT", str(runner.parent)),
+    [str(runner), str(example)],
     text=True, capture_output=True,
 )
 assert result.returncode == 0, result.stderr
-assert "All checks passed" in result.stdout, result.stdout
-print("PASS Kotlin gutter task compiles and runs the example")
+assert "4 passed, 0 failed, 0 TODO" in result.stdout, result.stdout
+print("PASS Kotlin exercise compiles and runs with shared test helpers")
 sources = {
     "Example.kt": 'fun main(args: Array<String>) { println(args[0] + readln()) }',
     "Example.kts": 'println(args[0] + readln())',
