@@ -4,10 +4,26 @@
 package neetcode.p0198
 
 import practice.*
+import kotlin.math.max
 
 class Solution {
     fun rob(nums: IntArray): Int {
-        TODO("Implement rob")
+        if (nums.size == 1) return nums.first()
+        if (nums.size == 2) return nums.max()
+
+        var take = 0
+        var skip = 0
+        var curr = 0
+        for (i in nums.indices) {
+            curr = max(take + nums[i], skip)
+
+            // Adjust pointers for next iteration
+            take = skip
+            skip = curr
+
+        }
+
+        return curr
     }
 }
 
